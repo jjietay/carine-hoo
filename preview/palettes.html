@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Carine Site Palettes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: comparison sheet. Each palette = one section with swatches + two scaled 1440x900 mock screens (Intro, Works). */
+:root{
+  --bg:#ECECEA; --fg:#161616; --muted:#6c6c68; --line:#d2d2ce; --panel:#f7f7f5;
+  --sans:"Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#161616;--fg:#ececea;--muted:#9a9a96;--line:#2e2e2c;--panel:#1e1e1d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--sans)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 max(16px,3vw) 80px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(16px,3vw);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+header.top h1{font-size:15px;font-weight:600;margin:0}
+header.top nav{display:flex;flex-wrap:wrap;gap:6px}
+header.top nav a{font:12px var(--mono);color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:99px;display:flex;gap:6px;align-items:center}
+header.top nav a:hover{border-color:var(--fg)}
+header.top nav i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.toggles{margin-left:auto;display:flex;gap:14px;font:12px var(--mono);color:var(--muted)}
+.toggles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.intro{max-width:760px;padding:36px 0 8px}
+.intro p{color:var(--muted);margin:.4em 0}
+.intro b{color:var(--fg);font-weight:500}
+section.pal{padding:40px 0 10px;border-top:1px solid var(--line);margin-top:32px;scroll-margin-top:70px}
+.pal-head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;margin-bottom:18px}
+.pal-head h2{font-size:30px;font-weight:500;letter-spacing:-.01em;margin:0;line-height:1}
+.pal-head h2 small{font:12px var(--mono);color:var(--muted);margin-right:10px;vertical-align:middle}
+.pal-head p{margin:0;color:var(--muted);max-width:52ch}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw div{font:11px/1.3 var(--mono);color:var(--muted)}
+.sw span{display:block;width:64px;height:40px;border-radius:4px;border:1px solid var(--line);margin-bottom:4px}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.frames{grid-template-columns:1fr}}
+.frame{min-width:0}
+.frame .cap{font:11px var(--mono);color:var(--muted);margin:0 0 6px;display:flex;justify-content:space-between}
+.view{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:6px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.35)}
+
+/* ---------- the mock screen (1440x900, scaled) ---------- */
+.screen{position:absolute;top:0;left:0;width:1440px;height:900px;transform-origin:0 0;
+  background:var(--m-bg);color:var(--m-fg);font-family:var(--sans);overflow:hidden;
+  display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(8,1fr);column-gap:20px;row-gap:20px;padding:28px 40px 36px}
+.screen .gridov{position:absolute;inset:28px 40px 36px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(8,1fr);gap:20px;pointer-events:none;z-index:9;opacity:0;transition:opacity .2s}
+.screen .gridov i{background:color-mix(in srgb,var(--m-accent) 9%,transparent);outline:1px dashed color-mix(in srgb,var(--m-accent) 45%,transparent)}
+body.showgrid .screen .gridov{opacity:1}
+.m-nav{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(6,1fr);column-gap:20px;align-items:start;font-size:22px;font-weight:500;letter-spacing:-.01em}
+.m-nav .on{color:var(--m-accent)}
+.m-nav .r{text-align:right}
+.m-nav sup{font-size:12px;font-weight:400;color:var(--m-muted)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+/* staff pass */
+.pass-slot{grid-column:1/3;grid-row:2/9;position:relative}
+.lanyard{position:absolute;left:50%;top:-60px;width:2px;height:70px;background:var(--m-accent);transform:translateX(-50%)}
+.lanyard::after{content:"";position:absolute;left:50%;bottom:-8px;width:34px;height:14px;border:2px solid var(--m-fg);border-radius:8px;transform:translateX(-50%);background:var(--m-bg)}
+.pass{position:absolute;inset:10px 0 0;background:var(--m-card);border:1px solid var(--m-line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;
+  transform-origin:50% -60px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.pass .ph{display:flex;justify-content:space-between;color:var(--m-muted)}
+.pass .ph b{color:var(--m-accent);font-weight:500}
+.photo{position:relative;height:300px;border-radius:8px;overflow:hidden;background:#ccc}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:38% 30%;transform:scale(1.7);transform-origin:37% 15%;filter:grayscale(1) contrast(1.05);display:block}
+.photo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Ccircle cx='18' cy='18' r='15' fill='%23c9a64a' stroke='%23705a1c' stroke-width='2'/%3E%3Ccircle cx='18' cy='18' r='10' fill='none' stroke='%23705a1c' stroke-width='1'/%3E%3Ctext x='18' y='22' font-size='10' text-anchor='middle' font-family='monospace' fill='%23705a1c'%3E1%3C/text%3E%3C/svg%3E") 18 18,pointer}
+.pass h3{margin:2px 0 0;font-size:40px;line-height:1;font-weight:500;letter-spacing:-.02em}
+.fields{display:grid;grid-template-columns:78px 1fr;gap:5px 10px;font-size:15px}
+.fields dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--m-muted);padding-top:3px}
+.fields dd{margin:0}
+.fields dd.st{color:var(--m-accent)}
+.fields dd.st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--m-accent);margin-right:7px;vertical-align:1px;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.barcode{margin-top:auto;height:34px;background:repeating-linear-gradient(90deg,var(--m-fg) 0 2px,transparent 2px 4px,var(--m-fg) 4px 5px,transparent 5px 9px,var(--m-fg) 9px 12px,transparent 12px 14px);opacity:.85}
+
+.hero-h{grid-column:3/7;grid-row:2/5;align-self:end;font-size:118px;line-height:.92;letter-spacing:-.045em;font-weight:500;margin:0}
+.hero-h em{font-style:normal;color:var(--m-accent)}
+.bio{grid-column:3/5;grid-row:5/6;font-size:20px;line-height:1.35;margin:0;align-self:start}
+.traits{grid-column:5/7;grid-row:5/6;font-size:20px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.traits svg{width:14px;height:14px;fill:var(--m-accent);margin-top:6px}
+.strip-slot{grid-column:3/7;grid-row:6/9;margin-right:-40px;position:relative;overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 100%);mask:linear-gradient(90deg,transparent,#000 6%,#000 100%)}
+.strip{position:absolute;left:0;top:0;bottom:0;display:flex;gap:18px;align-items:center;animation:drift 50s linear infinite;width:max-content}
+@keyframes drift{to{transform:translateX(-50%)}}
+.card{display:flex;flex-direction:column;gap:7px}
+.card img{display:block;object-fit:cover;background:var(--m-line)}
+.card span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--m-muted);text-transform:uppercase}
+.card span b{color:var(--m-fg);font-weight:500}
+
+/* works screen */
+.cloud{position:absolute;inset:0;z-index:1}
+.cloud .o{position:absolute;left:0;top:0;width:150px;height:104px;margin:-52px 0 0 -75px;overflow:hidden;background:var(--m-line);transition:border-radius .4s}
+.cloud .o img{width:100%;height:100%;object-fit:cover;display:block}
+body.oval .cloud .o{border-radius:50%}
+.cloud-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.cloud-label div:first-child{font-size:64px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.cloud-label .mono{color:var(--m-muted);margin-top:8px}
+.list{grid-column:5/7;grid-row:6/9;align-self:end;z-index:3;font-size:17px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;background:color-mix(in srgb,var(--m-bg) 85%,transparent);padding:12px 0}
+.list .hd{font-family:var(--mono);font-size:11px;color:var(--m-muted);letter-spacing:.06em}
+.list .y{font-family:var(--mono);font-size:13px;color:var(--m-muted)}
+.list .act{color:var(--m-accent)}
+.hint{grid-column:1/3;grid-row:8;justify-self:start;align-self:end;z-index:3;color:var(--m-muted)}
+
+@media (prefers-reduced-motion: reduce){.strip,.pass,.fields dd.st::before{animation:none}}
+footer{margin-top:48px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body class="">
+<header class="top">
+  <h1>Carine Hoo · site colours</h1>
+  <nav id="jump"></nav>
+  <div class="toggles">
+    <label><input type="checkbox" id="tgGrid"> 6 × 8 grid</label>
+    <label><input type="checkbox" id="tgOval"> oval images</label>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <p><b>Same two screens, six colour sets.</b> Left: the intro with the staff pass. Rub the grey area on the photo to reveal it. Below the heading, her work moves sideways. Right: the works page, where her projects sit on a tilted oval ring.</p>
+    <p>All images and text come from her current site. Her work is already very colourful, so each set keeps the background calm and uses one accent colour in small amounts: the lanyard, the "open" status, the active link.</p>
+  </div>
+  <div id="pals"></div>
+  <footer>Preview only. The real build uses local copies of the images and the scroll effects from the plan.</footer>
+</div>
+
+<script src="images.js"></script>
+<script>
+const PALS = [
+  {id:"cobalt", name:"Paper & Cobalt", note:"White paper, black ink, one cobalt blue. Clean and calm; the blue matches the Sugarloaf and Makanpass blues.",
+   t:{bg:"#FFFFFF",fg:"#0F0F10",muted:"#6B6E76",line:"#E3E4E8",accent:"#1F3BD6",card:"#F4F5F7",scratch:"#B9BCC4"}},
+  {id:"red", name:"Paper & Signal Red", note:"Warm white with a red accent. Close to her logo work (Makanpass, Sugarloaf, What's The Sign?).",
+   t:{bg:"#FBFAF9",fg:"#141211",muted:"#77706B",line:"#E8E4E0",accent:"#E0321C",card:"#F2EFEC",scratch:"#BFB8B2"}},
+  {id:"mono", name:"Black & White", note:"No accent colour. The nearest to her current site; only her work brings colour.",
+   t:{bg:"#FFFFFF",fg:"#000000",muted:"#767676",line:"#E2E2E2",accent:"#000000",card:"#F3F3F3",scratch:"#BDBDBD"}},
+  {id:"ink", name:"Ink & Electric Blue", note:"Dark mode. Images glow more on black, like the Cipher and Kavieng sites.",
+   t:{bg:"#0D0D0E",fg:"#F3F3F1",muted:"#8D8F96",line:"#26272B",accent:"#5B76FF",card:"#18181B",scratch:"#5A5C63"}},
+  {id:"cocoa", name:"Cocoa & Red", note:"Light brown paper with dark brown text and a brick red. Warm and soft.",
+   t:{bg:"#F1EBE4",fg:"#3A271F",muted:"#8A7366",line:"#DCCFC4",accent:"#C8321F",card:"#E8DED4",scratch:"#B3A193"}},
+  {id:"espresso", name:"Espresso & Blue", note:"Dark brown with a soft periwinkle blue. A warmer dark mode.",
+   t:{bg:"#241914",fg:"#F2E9E1",muted:"#A8968A",line:"#3B2D25",accent:"#8EA2FF",card:"#2F221C",scratch:"#6E5D52"}},
+];
+const P = PAGES;
+const STRIP = [
+  [P.sugarloaf[0],"Sugarloaf","2024",200,150],[P.whats_the_sign[0],"What's The Sign?","2026",170,230],
+  [P.makanpass[0],"Makanpass","2023",230,150],[P.play[0],"Linocut","2025",160,160],
+  [P.sugarloaf[7],"Sugarloaf","2024",200,200],[P.posters[6],"Civet Cat","2025",220,150],
+  [P.arts_craft_ceremony[4],"Arts, Craft & Ceremony","2026",250,170],[P.creative_coding[0],"Creative Coding","2025",170,210],
+  [P.play[8],"Photo Zine","2025",200,150],[P.makanpass[1],"Makanpass","2023",210,150],
+];
+const CLOUD = [P.sugarloaf[0],P.whats_the_sign[0],P.makanpass[0],P.play[1],P.posters[6],P.arts_craft_ceremony[6],P.creative_coding[2],P.sugarloaf[5],P.play[4],P.whats_the_sign[6],P.makanpass[8],P.posters[0],P.play[9],P.sugarloaf[2],P.arts_craft_ceremony[2],P.creative_coding[0]];
+const WORKS = [["Makanpass","2023"],["Sugarloaf","2024"],["What's The Sign?","2026"],["Arts, Craft & Ceremony","2026"],["Posters","2025"],["Creative Coding","2025/26"]];
+const star = '<svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z"/></svg>';
+const gridov = '<div class="gridov">'+'<i></i>'.repeat(48)+'</div>';
+
+function introScreen(){
+  const cards = STRIP.concat(STRIP).map(([u,n,y,w,h])=>`<div class="card"><img loading="lazy" src="${img(u)}" style="width:${w}px;height:${h}px" alt=""><span><b>${n}</b> · ${y}</span></div>`).join("");
+  return `<div class="screen">${gridov}
+    <div class="m-nav"><div>Carine Hoo</div><div></div><div>Works<sup>(6)</sup></div><div>Play</div><div>Info</div><div class="r">Email ↗</div></div>
+    <div class="pass-slot"><div class="lanyard"></div>
+      <div class="pass">
+        <div class="ph mono"><span>Staff pass</span><b>№ CH—2026</b></div>
+        <div class="photo"><img src="${img(P.home[0])}" alt="Carine Hoo"><canvas></canvas></div>
+        <h3>Carine Hoo</h3>
+        <dl class="fields">
+          <dt>ROLE</dt><dd>Brand &amp; identity designer</dd>
+          <dt>BASE</dt><dd>Singapore</dd>
+          <dt>SCHOOL</dt><dd>LASALLE, BA (Hons) Design Comm., Y2</dd>
+          <dt>STATUS</dt><dd class="st">Open to collaborate</dd>
+        </dl>
+        <div class="barcode"></div>
+      </div>
+    </div>
+    <h2 class="hero-h">Branding is <em>world&shy;building.</em></h2>
+    <p class="bio">Hi, I'm Carine. A young undergraduate creative designer based in Singapore with a burning passion for branding and identity.</p>
+    <div class="traits">Imaginative ${star} Expressive ${star} Curious</div>
+    <div class="strip-slot"><div class="strip">${cards}</div></div>
+  </div>`;
+}
+function worksScreen(){
+  const os = CLOUD.map(u=>`<div class="o"><img loading="lazy" src="${img(u)}" alt=""></div>`).join("");
+  const rows = WORKS.map(([n,y],i)=>`<div class="${i==1?'act':''}">${n}<sup style="font-size:10px">(${i+1})</sup></div><div class="y">${y}</div>`).join("");
+  return `<div class="screen">${gridov}
+    <div class="m-nav" style="z-index:3"><div>Carine Hoo</div><div></div><div class="on">Works<sup>(6)</sup></div><div>Play</div><div>Info</div><div class="r">Email ↗</div></div>
+    <div class="cloud">${os}</div>
+    <div class="cloud-label"><div>Sugarloaf</div><div class="mono">Branding &amp; Identity · 2024</div></div>
+    <div class="list"><div class="hd">TITLE</div><div class="hd">YEAR</div>${rows}</div>
+    <div class="hint mono">Scroll to move · Click to open</div>
+  </div>`;
+}
+
+const host = document.getElementById("pals"), jump = document.getElementById("jump");
+PALS.forEach((p,i)=>{
+  const vars = Object.entries(p.t).map(([k,v])=>`--m-${k}:${v}`).join(";");
+  const sw = ["bg","fg","accent","muted","card"].map(k=>`<div><span style="background:${p.t[k]}"></span>${k}<br>${p.t[k]}</div>`).join("");
+  host.insertAdjacentHTML("beforeend",`<section class="pal" id="${p.id}" style="${vars}">
+    <div class="pal-head"><h2><small>${String.fromCharCode(65+i)}</small>${p.name}</h2><p>${p.note}</p><div class="sw">${sw}</div></div>
+    <div class="frames">
+      <div class="frame"><p class="cap"><span>Intro · staff pass</span><span>rub the photo</span></p><div class="view">${introScreen()}</div></div>
+      <div class="frame"><p class="cap"><span>Works · oval ring</span><span>tilted 45°</span></p><div class="view">${worksScreen()}</div></div>
+    </div></section>`);
+  jump.insertAdjacentHTML("beforeend",`<a href="#${p.id}"><i style="background:${p.t.accent};box-shadow:inset 0 0 0 5px ${p.t.bg}"></i>${String.fromCharCode(65+i)} ${p.name}</a>`);
+});
+
+// scale each 1440x900 screen to its frame
+const ro = new ResizeObserver(es=>es.forEach(e=>{const s=e.target.firstElementChild; s.style.transform=`scale(${e.contentRect.width/1440})`;}));
+document.querySelectorAll(".view").forEach(v=>ro.observe(v));
+
+// scratch layer on each pass photo
+document.querySelectorAll("section.pal").forEach(sec=>{
+  const col = getComputedStyle(sec).getPropertyValue("--m-scratch").trim();
+  const ink = getComputedStyle(sec).getPropertyValue("--m-fg").trim();
+  const cv = sec.querySelector(".photo canvas");
+  const W=404,H=300; cv.width=W; cv.height=H;
+  const c = cv.getContext("2d");
+  c.fillStyle=col; c.fillRect(0,0,W,H);
+  for(let k=0;k<2600;k++){c.fillStyle=`rgba(255,255,255,${Math.random()*.18})`;c.fillRect(Math.random()*W,Math.random()*H,1.5,1.5);}
+  c.fillStyle=ink; c.globalAlpha=.55; c.font="500 13px 'JetBrains Mono', monospace"; c.textAlign="center";
+  c.fillText("RUB THE PHOTO WITH A COIN",W/2,H-48); c.font="11px 'JetBrains Mono', monospace"; c.fillText("FACE ID · PENDING",W/2,H-28); c.globalAlpha=1;
+  // a few pre-scratched strokes so the effect reads in a still frame
+  c.globalCompositeOperation="destination-out"; c.lineCap="round"; c.lineWidth=30;
+  c.lineWidth=44; c.beginPath(); c.moveTo(168,92); c.quadraticCurveTo(215,70,238,108); c.quadraticCurveTo(250,150,200,150); c.quadraticCurveTo(170,145,190,118); c.stroke();
+  let down=false,last=null;
+  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+  cv.addEventListener("pointerdown",e=>{down=true;last=pt(e);cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener("pointerup",()=>{down=false});
+  cv.addEventListener("pointermove",e=>{const p=pt(e);if(down||e.pointerType==="mouse"){c.lineWidth=down?34:22;c.beginPath();c.moveTo(...(last||p));c.lineTo(...p);c.stroke();}last=p;});
+  cv.addEventListener("pointerleave",()=>{last=null});
+});
+
+// tilted-ellipse ring for the works cloud
+const clouds=[...document.querySelectorAll(".cloud")].map(el=>[...el.children]);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const A=450,B=175,TH=-Math.PI/4,CX=700,CY=470;
+function place(t){
+  clouds.forEach(os=>os.forEach((o,i)=>{
+    const a=t+i/os.length*Math.PI*2, x=A*Math.cos(a), y=B*Math.sin(a);
+    const X=CX+x*Math.cos(TH)-y*Math.sin(TH), Y=CY+x*Math.sin(TH)+y*Math.cos(TH);
+    const depth=(Math.sin(a)+1)/2; // back -> front
+    o.style.transform=`translate(${X}px,${Y}px) scale(${.75+depth*.4})`; o.style.zIndex=Math.round(depth*10);
+  }));
+}
+let t0=performance.now(); place(0);
+if(!reduce) (function loop(now){place((now-t0)/1000*0.06);requestAnimationFrame(loop)})(t0);
+
+document.getElementById("tgGrid").onchange=e=>document.body.classList.toggle("showgrid",e.target.checked);
+document.getElementById("tgOval").onchange=e=>document.body.classList.toggle("oval",e.target.checked);
+</script>
+</body>
+</html>

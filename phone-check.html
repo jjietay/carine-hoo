@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>phone check</title>
+<!-- Dev helper: open /phone-check.html?p=/work/makanpass/ to see a page at phone width. -->
+<style>body{margin:0;background:#888;display:flex;gap:20px;padding:20px}iframe{width:390px;height:780px;border:0;background:#fff}</style>
+<iframe id="a"></iframe><iframe id="b"></iframe><iframe id="c"></iframe>
+<script>const p=new URLSearchParams(location.search).get("p")||"/";for(const f of document.querySelectorAll("iframe"))f.src=p;</script>
